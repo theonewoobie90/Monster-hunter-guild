@@ -1,0 +1,17 @@
+{
+  "name": "Monster Hunter Guild",
+  "short_name": "Hunter Guild",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#171a18",
+  "theme_color": "#171a18",
+  "description": "A free hunter character and equipment companion.",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

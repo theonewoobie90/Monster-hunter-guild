@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#171a18" />
+  <meta name="description" content="Monster Hunter Guild — a free hunter character and equipment companion." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>Monster Hunter Guild</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">MH</div>
+    <div><div class="eyebrow">THE HUNTER'S GUILD</div><h1>Monster Hunter Guild</h1></div>
+    <button id="signout" class="button subtle hidden">Sign out</button>
+  </header>
+
+  <main>
+    <section id="setup-notice" class="panel hidden">
+      <h2>Connect your Guild database</h2>
+      <p>Add your Supabase project URL and public anon key below. These are safe to use in a browser when Row Level Security is enabled with the supplied SQL.</p>
+      <label>Supabase project URL<input id="supabase-url" placeholder="https://your-project.supabase.co"></label>
+      <label>Supabase anon/public key<textarea id="supabase-key" rows="3" placeholder="Paste your publishable/anon key"></textarea></label>
+      <button id="save-config" class="button primary">Connect</button>
+      <p class="muted small">Configuration is stored only in this browser. Never paste your service-role key here.</p>
+    </section>
+
+    <section id="auth-view" class="panel hidden">
+      <div class="section-heading"><div><div class="eyebrow">GUILD REGISTRATION</div><h2>Enter the Guild</h2></div></div>
+      <div class="tabs"><button class="tab active" data-auth="signin">Sign in</button><button class="tab" data-auth="signup">Create account</button></div>
+      <form id="auth-form">
+        <label>Email<input id="email" type="email" autocomplete="email" required></label>
+        <label>Password<input id="password" type="password" minlength="8" autocomplete="current-password" required></label>
+        <button class="button primary" type="submit" id="auth-submit">Sign in</button>
+      </form>
+      <p id="auth-message" class="muted small">New hunters can register for free.</p>
+    </section>
+
+    <section id="app-view" class="hidden">
+      <div class="welcome-row">
+        <div><div class="eyebrow">GUILD MEMBER</div><h2 id="member-email">Hunter</h2></div>
+        <span id="role-pill" class="pill">PLAYER</span>
+      </div>
+
+      <nav class="main-tabs">
+        <button class="main-tab active" data-view="hunters">My Hunters</button>
+        <button class="main-tab" data-view="catalog">Equipment</button>
+        <button class="main-tab" data-view="quests">Quests</button>
+        <button class="main-tab admin-only hidden" data-view="admin">Guild Workshop</button>
+      </nav>
+
+      <section id="view-hunters" class="view">
+        <div class="section-heading"><div><div class="eyebrow">CHARACTER ROSTER</div><h2>My Hunters</h2></div><button id="new-character" class="button primary">+ New hunter</button></div>
+        <div id="character-list" class="character-list"></div>
+        <div id="character-sheet" class="hidden"></div>
+      </section>
+
+      <section id="view-catalog" class="view hidden">
+        <div class="section-heading"><div><div class="eyebrow">GUILD ARMORY</div><h2>Equipment catalogue</h2></div></div>
+        <p class="muted">Only items unlocked by your currently selected hunter's Hunter Rank are shown.</p>
+        <div class="filters">
+          <input id="catalog-search" placeholder="Search equipment…">
+          <select id="catalog-type"><option value="">All types</option><option>Head</option><option>Chest</option><option>Hands</option><option>Legs</option><option>Feet</option><option>Weapon</option></select>
+        </div>
+        <div id="catalog-list" class="item-grid"></div>
+      </section>
+
+      <section id="view-quests" class="view hidden">
+        <div class="section-heading"><div><div class="eyebrow">PROGRESSION</div><h2>Guild quests</h2></div></div>
+        <p class="muted">Choose a hunter, submit completed quests, and receive Hunter Rank points after Guild approval.</p>
+        <div id="quest-list" class="stack"></div>
+        <h3 class="subheading">My submissions</h3><div id="my-submissions" class="stack"></div>
+      </section>
+
+      <section id="view-admin" class="view hidden">
+        <div class="section-heading"><div><div class="eyebrow">GUILD MASTER</div><h2>Workshop</h2></div></div>
+        <div class="admin-grid">
+          <form id="item-form" class="panel">
+            <h3>Create equipment</h3>
+            <label>Item name<input id="item-name" required maxlength="100"></label>
+            <label>Slot<select id="item-slot"><option>Head</option><option>Chest</option><option>Hands</option><option>Legs</option><option>Feet</option><option>Weapon</option></select></label>
+            <div class="two-col">
+              <label>Required HR<input id="item-hr" type="number" min="1" value="1" required></label>
+              <label>Rarity<input id="item-rarity" type="number" min="1" max="12" value="1"></label>
+            </div>
+            <label>Armor / defense<input id="item-defense" type="number" value="0"></label>
+            <div class="two-col">
+              <label>Fire<input id="res-fire" type="number" value="0"></label><label>Water<input id="res-water" type="number" value="0"></label>
+              <label>Thunder<input id="res-thunder" type="number" value="0"></label><label>Ice<input id="res-ice" type="number" value="0"></label>
+              <label>Dragon<input id="res-dragon" type="number" value="0"></label>
+            </div>
+            <label>Gear effects / skills<textarea id="item-effects" rows="3" placeholder="One effect per line, e.g. Attack Boost +2"></textarea></label>
+            <label>Description<textarea id="item-description" rows="2"></textarea></label>
+            <button class="button primary" type="submit">Save equipment</button>
+          </form>
+          <form id="quest-form" class="panel">
+            <h3>Create quest</h3>
+            <label>Quest title<input id="quest-title" required></label>
+            <label>Description<textarea id="quest-description" rows="3"></textarea></label>
+            <label>HR points awarded<input id="quest-points" type="number" min="1" value="100" required></label>
+            <button class="button primary" type="submit">Publish quest</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h3>Pending quest approvals</h3><div id="pending-list" class="stack"></div>
+        </div>
+        <div class="panel">
+          <h3>Equipment database</h3><div id="admin-items" class="stack"></div>
+        </div>
+      </section>
+    </section>
+    <div id="toast" role="status" class="toast hidden"></div>
+  </main>
+
+  <footer><span>Unofficial fan-made companion project.</span><span>Built for the Guild.</span></footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
