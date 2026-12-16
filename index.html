@@ -77,8 +77,9 @@
       <section id="view-admin" class="view hidden">
         <div class="section-heading"><div><div class="eyebrow">GUILD MASTER</div><h2>Workshop</h2></div></div>
         <div class="admin-grid">
+          <form id="skill-form" class="panel"><h3>Skill Catalogue</h3><label>Skill name<input id="skill-name" required></label><label>Description<textarea id="skill-description"></textarea></label><label>Maximum level<input id="skill-max" type="number" min="1" value="1" required></label><div id="skill-levels"></div><button class="button primary" type="submit">Save skill</button><button type="button" id="skill-cancel" class="button">Clear / new skill</button><div id="skill-list" class="stack"></div></form>
           <form id="item-form" class="panel">
-            <h3>Create equipment</h3>
+            <h3 id="item-heading">Create equipment</h3>
             <label>Item name<input id="item-name" required maxlength="100"></label>
             <label>Slot<select id="item-slot"><option>Head</option><option>Chest</option><option>Hands</option><option>Legs</option><option>Feet</option><option>Weapon</option></select></label>
             <div class="two-col">
@@ -91,9 +92,9 @@
               <label>Thunder<input id="res-thunder" type="number" value="0"></label><label>Ice<input id="res-ice" type="number" value="0"></label>
               <label>Dragon<input id="res-dragon" type="number" value="0"></label>
             </div>
-            <label>Gear effects / skills<textarea id="item-effects" rows="3" placeholder="One effect per line, e.g. Attack Boost +2"></textarea></label>
+            <h3>Gear effects / skills</h3><div id="item-effects"></div><button type="button" class="button" id="add-effect">+ Add gear effect</button>
             <label>Description<textarea id="item-description" rows="2"></textarea></label>
-            <button class="button primary" type="submit">Save equipment</button>
+            <button class="button primary" type="submit">Save equipment</button><button type="button" class="button" id="item-cancel">Clear / new equipment</button>
           </form>
           <form id="quest-form" class="panel">
             <h3>Create quest</h3>
@@ -115,6 +116,6 @@
   </main>
 
   <footer><span>Unofficial fan-made companion project.</span><span>Built for the Guild.</span></footer>
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=1.1"></script>
 </body>
 </html>
